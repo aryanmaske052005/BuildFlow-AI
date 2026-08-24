@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BuildFlow AI | Construction Procurement Intelligence</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         APP
+    ========================== -->
+
+    <div class="app">
+
+        <!-- =========================
+             SIDEBAR
+        ========================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-logo">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <div class="brand-text">
+                    <h2>BuildFlow</h2>
+                    <small>AI PROCUREMENT</small>
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-section">
+
+                <p class="section-title">WORKSPACE</p>
+
+                <button class="nav-item active" data-page="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </button>
+
+                <button class="nav-item" data-page="projects">
+                    <i class="fa-solid fa-building"></i>
+                    <span>Projects</span>
+                </button>
+
+                <button class="nav-item" data-page="procurement">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span>Procurement</span>
+                </button>
+
+                <button class="nav-item" data-page="inventory">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    <span>Inventory</span>
+                </button>
+
+                <button class="nav-item" data-page="suppliers">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Suppliers</span>
+                </button>
+
+                <button class="nav-item" data-page="purchase-orders">
+                    <i class="fa-solid fa-file-invoice"></i>
+                    <span>Purchase Orders</span>
+                </button>
+
+            </div>
+
+
+            <div class="sidebar-section intelligence">
+
+                <p class="section-title">INTELLIGENCE</p>
+
+                <button class="nav-item" data-page="ai-insights">
+
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                    <span>AI Insights</span>
+
+                    <span class="notification-count">4</span>
+
+                </button>
+
+
+                <button class="nav-item" data-page="price-intelligence">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    <span>Price Intelligence</span>
+
+                </button>
+
+
+                <button class="nav-item" data-page="delay-predictor">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                    <span>Delay Predictor</span>
+
+                </button>
+
+            </div>
+
+
+            <!-- Upgrade -->
+
+            <div class="upgrade-card">
+
+                <div class="upgrade-icon">
+                    <i class="fa-solid fa-sparkles"></i>
+                </div>
+
+                <h3>Unlock AI Pro</h3>
+
+                <p>
+                    Predict delays, optimize suppliers and
+                    reduce procurement costs.
+                </p>
+
+                <button onclick="showToast('AI Pro preview opened')">
+                    Explore Plan
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </div>
+
+
+            <!-- Bottom -->
+
+            <div class="sidebar-bottom">
+
+                <button class="nav-item">
+
+                    <i class="fa-solid fa-gear"></i>
+
+                    <span>Settings</span>
+
+                </button>
+
+
+                <div class="user-profile">
+
+                    <div class="user-avatar">
+                        AM
+                    </div>
+
+                    <div class="user-info">
+
+                        <strong>Arjun Mehta</strong>
+
+                        <small>Project Manager</small>
+
+                    </div>
+
+                    <i class="fa-solid fa-ellipsis"></i>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =========================
+             MAIN
+        ========================== -->
+
+        <main class="main">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <button class="mobile-menu" id="mobileMenu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="globalSearch"
+                        placeholder="Search projects, materials, suppliers...">
+
+                    <span class="shortcut">
+                        CTRL K
+                    </span>
+
+                </div>
+
+
+                <div class="topbar-actions">
+
+                    <button
+                        class="top-icon"
+                        onclick="showNotificationPanel()">
+
+                        <i class="fa-regular fa-bell"></i>
+
+                        <span class="notification-dot"></span>
+
+                    </button>
+
+
+                    <button
+                        class="top-icon"
+                        onclick="showToast('Help center opened')">
+
+                        <i class="fa-regular fa-circle-question"></i>
+
+                    </button>
+
+
+                    <div class="top-user">
+                        AM
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- PAGE CONTENT -->
+
+            <section id="pageContent" class="page-content">
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================
+         MODAL
+    ========================== -->
+
+    <div class="modal-overlay" id="modalOverlay">
+
+        <div class="modal">
+
+            <button
+                class="modal-close"
+                onclick="closeModal()">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+            <div id="modalContent"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         TOAST
+    ========================== -->
+
+    <div class="toast" id="toast">
+
+        <div class="toast-icon">
+            <i class="fa-solid fa-check"></i>
+        </div>
+
+        <div>
+            <strong id="toastTitle">
+                Success
+            </strong>
+
+            <p id="toastMessage">
+                Operation completed.
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- JS -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
